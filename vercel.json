@@ -1,0 +1,5 @@
+{
+  "version": 2,
+  "functions": { "api/markets.js": { "maxDuration": 30 } },
+  "rewrites": [{ "source": "/api/markets", "destination": "/api/markets" }]
+}

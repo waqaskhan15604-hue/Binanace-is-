@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220"><title>ArbScope Convert Pro</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header><div><div class="eyebrow">BINANCE · PUBLIC MARKET DATA</div><h1>ArbScope <span>Convert Pro</span></h1><p class="sub">Spot-implied conversion-rate discrepancy scanner</p></div><div class="status"><i></i> READ ONLY</div></header>
+    <section class="notice"><b>Important:</b> This version does not access Binance Convert quotes. It compares direct Spot prices with rates implied by other Spot pairs. Results are estimates, not confirmed Convert-vs-Spot arbitrage.</section>
+    <section class="toolbar">
+      <label>Minimum difference (%)<input id="minDiff" type="number" min="0" step="0.01" value="0.20"></label>
+      <label>Capital (USDT)<input id="capital" type="number" min="1" step="1" value="100"></label>
+      <label>Quote asset<select id="quote"><option>USDT</option><option>USDC</option></select></label>
+      <button id="scan">Scan Binance</button>
+    </section>
+    <section class="stats">
+      <article><small>Pairs checked</small><strong id="checked">—</strong></article>
+      <article><small>Discrepancies</small><strong id="found">—</strong></article>
+      <article><small>Best difference</small><strong id="best">—</strong></article>
+      <article><small>Last update</small><strong id="updated">—</strong></article>
+    </section>
+    <div class="tablehead"><h2>Largest spot-rate differences</h2><span id="message">Ready to scan</span></div>
+    <div class="tablewrap"><table><thead><tr><th>Coin</th><th>Direct spot</th><th>Implied spot</th><th>Bridge</th><th>Difference</th><th>Est. value on capital</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">Press Scan Binance to load public market data.</td></tr></tbody></table></div>
+    <p class="foot">Data source: Binance public Spot endpoints. The estimate ignores Convert spread/fees and may not be executable. Spot order-book depth, trading fees, minimum notional and slippage must be checked before any trade.</p>
+  </main>
+  <script src="/app.js"></script>
+</body></html>
